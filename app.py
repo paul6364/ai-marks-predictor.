@@ -20,7 +20,6 @@ X = np.array([
 
 y = np.array([35, 40, 50, 55, 65, 70, 80, 85])
 
-# Train model
 model = LinearRegression()
 model.fit(X, y)
 
@@ -34,7 +33,6 @@ def home():
         sleep_input = request.form["sleep"]
         focus_input = request.form["focus"]
 
-        # Handle empty input
         if hours_input == "" or sleep_input == "" or focus_input == "":
             prediction = "Please enter all values"
         else:
@@ -44,7 +42,7 @@ def home():
 
             prediction = model.predict([[hours, sleep, focus]])[0]
 
-            # Create graph (hours vs marks)
+            # Graph
             plt.figure()
             plt.scatter(X[:, 0], y)
             plt.plot(X[:, 0], model.predict(X))
@@ -57,7 +55,6 @@ def home():
             plt.savefig(graph_path)
             plt.close()
 
-    # Model equation values
     slope1 = round(model.coef_[0], 2)
     slope2 = round(model.coef_[1], 2)
     slope3 = round(model.coef_[2], 2)
@@ -73,5 +70,8 @@ def home():
         intercept=intercept
     )
 
+# 🔥 IMPORTANT FIX FOR RENDER
 if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
     app.run(debug=True)
