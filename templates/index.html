@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Marks Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        img {
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>AI Predictor 🚀</h1>
+
+    <form method="POST">
+        <label>Study Hours: <span id="hoursVal">5</span></label>
+<input type="range" name="hours" min="0" max="10" value="5" oninput="hoursVal.innerText=this.value">
+
+<label>Sleep Hours: <span id="sleepVal">6</span></label>
+<input type="range" name="sleep" min="0" max="10" value="6" oninput="sleepVal.innerText=this.value">
+
+<label>Focus Level: <span id="focusVal">7</span></label>
+<input type="range" name="focus" min="1" max="10" value="7" oninput="focusVal.innerText=this.value">
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h2>{{ prediction }}</h2>
+        <p>
+            Marks = ({{ slope1 }} × Hours) + 
+                    ({{ slope2 }} × Sleep) + 
+                    ({{ slope3 }} × Focus) + 
+                    {{ intercept }}
+        </p>
+    {% endif %}
+
+    {% if graph %}
+        <img src="{{ graph }}" width="260">
+    {% endif %}
+</div>
+
+</body>
+</html>
